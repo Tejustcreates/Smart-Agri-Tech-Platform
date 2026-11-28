@@ -437,3 +437,38 @@
     transition: none;
   }
 }
+
+/* ─── Language selector ─── */
+
+.language-select option {
+  background: #ffffff;
+  color: #064e3b;
+  font-weight: 600;
+}
+
+.google-translate-engine {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.google-translate-engine .goog-te-gadget {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+.google-translate-engine .goog-te-gadget > span {
+  display: none !important;
+}
+
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}

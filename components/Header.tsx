@@ -2,12 +2,14 @@ import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { Dropdown, Button, type MenuProps } from 'antd';
 import {
-  Search, X, ChevronDown, Globe, PhoneCall, Menu as MenuIcon, LogOut, ShoppingCart,
+  Search, X, ChevronDown, PhoneCall, Menu as MenuIcon, LogOut, ShoppingCart,
   Store, CloudSun, Bug, Sprout, Landmark, Tractor, Newspaper,
 } from 'lucide-react';
 import { User } from '../types';
 import { NAV_ITEMS, ROUTES } from '../constants';
+import { TRANSLATE_LANGUAGES, applyGoogleLanguage, getStoredLanguage } from '../i18n/languages';
 import Logo from './Logo';
+import LanguageSwitcher from './LanguageSwitcher';
 
 declare global {
   interface Window {
@@ -61,13 +63,14 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, cartCount, onOpenAuth }
   }, [location.pathname]);
 
   useEffect(() => {
-    const initMobileWidget = () => {
-      const mobileEl = document.getElementById('google_translate_element_mobile');
-      if (window.google?.translate && mobileEl && mobileEl.childElementCount === 0) {
+    const initTranslateWidget = () => {
+      const el = document.getElementById('google_translate_element');
+      if (window.google?.translate && el && el.childElementCount === 0) {
         new window.google.translate.TranslateElement(
-          { pageLanguage: 'en', includedLanguages: 'en,hi,bn,te,mr,ta,gu,kn,ml,pa,ur,or', layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE },
-          'google_translate_element_mobile'
+          { pageLanguage: 'en', includedLanguages: TRANSLATE_LANGUAGES, layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE },
+          'google_translate_element'
         );
+        applyGoogleLanguage(getStoredLanguage());
         return true;
       }
       return false;
@@ -76,7 +79,7 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, cartCount, onOpenAuth }
     let attempts = 0;
     const interval = setInterval(() => {
       attempts++;
-      if (initMobileWidget() || attempts >= maxAttempts) clearInterval(interval);
+      if (initTranslateWidget() || attempts >= maxAttempts) clearInterval(interval);
     }, 200);
     return () => clearInterval(interval);
   }, []);
@@ -232,10 +235,9 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, cartCount, onOpenAuth }
               </button>
             </Dropdown>
 
-            {/* Language pill */}
-            <div className="translate-pill ml-1">
-              <Globe size={13} className="text-white/70" />
-              <div id="google_translate_element"></div>
+            {/* Language selector */}
+            <div className="ml-1">
+              <LanguageSwitcher />
             </div>
 
             {/* Cart */}
@@ -353,7 +355,9 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, cartCount, onOpenAuth }
             ))}
 
             <div className="border-t border-white/10 mt-3 pt-3">
-              <div id="google_translate_element_mobile" className="mobile-translate-widget mb-3 px-2"></div>
+              <div className="mb-3 px-1">
+                <LanguageSwitcher variant="menu" />
+              </div>
               {user ? (
                 <div className="space-y-2 px-2">
                   <div className="flex items-center gap-3 py-1">
@@ -380,6 +384,8 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, cartCount, onOpenAuth }
           </div>
         </div>
       </div>
+
+      <div id="google_translate_element" className="google-translate-engine" aria-hidden="true" />
     </header>
   );
 };

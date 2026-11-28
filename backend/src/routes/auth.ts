@@ -28,7 +28,7 @@ const signupSchema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email().optional(),
   password: z.string().min(6).optional(),
-  preferredLanguage: z.enum(['en', 'hi', 'mr']).default('en'),
+  preferredLanguage: z.enum(['en', 'hi', 'bn', 'mr', 'te', 'ta', 'gu', 'kn', 'ml', 'pa', 'or', 'as', 'ur', 'kok', 'ks', 'sa', 'sd', 'doi', 'brx', 'mni', 'ne', 'si']).default('en'),
   village: z.string().optional(),
   taluka: z.string().optional(),
   district: z.string().optional(),
