@@ -376,7 +376,7 @@ const FarmerDashboard: React.FC = () => {
     }
     if (predictions) {
       items.push({
-        text: `AI advisory generated — ${predictions.rainPrediction.recommendation}`,
+        text: `Advisory generated — ${predictions.rainPrediction.recommendation}`,
         time: 'Just now',
         icon: 'fas fa-wand-magic-sparkles',
         color: 'text-purple-600',

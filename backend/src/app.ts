@@ -17,6 +17,7 @@ import schemeRoutes from './routes/schemes';
 import newsRoutes from './routes/news';
 import dashboardRoutes from './routes/dashboard';
 import adminRoutes from './routes/admin';
+import statsRoutes from './routes/stats';
 
 const app = express();
 
@@ -94,6 +95,7 @@ app.use('/api/schemes', schemeRoutes);
 app.use('/api/news', newsRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/stats', statsRoutes);
 
 // ─── Health Check ───────────────────────────────────────────
 

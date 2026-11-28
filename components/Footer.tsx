@@ -6,6 +6,7 @@ import {
   Grid2x2, Landmark as BuildingColumns, Info, Phone, PhoneCall, ExternalLink, MessageCircle, Video, Send,
 } from 'lucide-react';
 import { ROUTES } from '../constants';
+import { LANGUAGES } from '../i18n/languages';
 import Logo from './Logo';
 
 const FOOTER_LINKS = [
@@ -58,12 +59,12 @@ const Footer: React.FC = () => {
               <Logo className="h-12 w-auto" />
             </div>
             <p className="text-emerald-100/75 text-sm max-w-lg leading-relaxed mb-4">
-              Empowering Indian farmers with scientific AI advisory, hyper-local weather intelligence, live APMC mandi prices, and government welfare schemes.
+              Empowering Indian farmers with rule-based crop advisory, hyper-local weather intelligence, live APMC mandi prices, and government welfare schemes.
             </p>
             <div className="flex flex-wrap gap-2 text-xs font-semibold">
-              <span className="px-2.5 py-1 rounded-md bg-white/10 text-emerald-300">100% Free Forever</span>
-              <span className="px-2.5 py-1 rounded-md bg-white/10 text-emerald-300">12+ Indian Languages</span>
-              <span className="px-2.5 py-1 rounded-md bg-white/10 text-emerald-300">AI Powered</span>
+              <span className="px-2.5 py-1 rounded-md bg-white/10 text-emerald-300">Free to Use</span>
+              <span className="px-2.5 py-1 rounded-md bg-white/10 text-emerald-300">{LANGUAGES.length} Indian Languages</span>
+              <span className="px-2.5 py-1 rounded-md bg-white/10 text-emerald-300">Crop Doctor</span>
               <span className="px-2.5 py-1 rounded-md bg-white/10 text-emerald-300">Farmer First</span>
             </div>
           </div>
@@ -167,7 +168,7 @@ const Footer: React.FC = () => {
             <Sprout size={13} className="text-emerald-400" />
             <span>GROWSMART • Empowering Indian Agriculture</span>
           </div>
-          <p>&copy; {new Date().getFullYear()} GROWSMART. All farmer tools free forever.</p>
+          <p>&copy; {new Date().getFullYear()} GROWSMART. All farmer tools free to use.</p>
           <div className="flex gap-4">
             {LEGAL_LINKS.map((link) => (
               <Link key={link.slug} to={`/legal/${link.slug}`} className="hover:text-emerald-200 transition-colors">

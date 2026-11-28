@@ -103,7 +103,7 @@ const CropRecommender: React.FC = () => {
       icon={Sprout}
       eyebrow="Crop Advisor"
       title="Smart Crop Recommendation"
-      subtitle="Enter your soil data or connect your IoT sensor hub for AI-powered crop suggestions."
+      subtitle="Enter your soil data or connect your IoT sensor hub for crop suggestions."
     >
       <div className="w-full">
         {!modelReady && (

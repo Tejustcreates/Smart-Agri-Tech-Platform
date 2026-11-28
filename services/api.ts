@@ -325,6 +325,10 @@ class ApiClient {
     return this.request('/dashboard');
   }
 
+  async getPlatformStats() {
+    return this.request<{ farmers: number; mandis: number }>('/stats');
+  }
+
   // Admin
   async getAdminStats() {
     return this.request('/admin/stats');

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -7,6 +7,8 @@ import {
   Bot, HandCoins, Rocket, Phone,
 } from 'lucide-react';
 import { ROUTES } from '../../constants';
+import api from '../../services/api';
+import { LANGUAGES } from '../../i18n/languages';
 
 interface QuickActionItem {
   id: string;
@@ -26,7 +28,7 @@ const QUICK_ACTIONS: QuickActionItem[] = [
     id: 'mandi',
     title: 'Live Mandi Prices',
     subTitle: 'बाजार भाव',
-    desc: 'Compare 50+ APMC mandi rates and maximize your crop profits',
+    desc: 'Compare APMC mandi rates and maximize your crop profits',
     icon: Store,
     route: ROUTES.MANDI,
     accent: 'border-emerald-200 hover:border-emerald-400',
@@ -100,18 +102,11 @@ const TICKER_ITEMS = [
   { text: 'Kisan Call Center: Dial 1800-180-1551 for 24/7 free expert consultation', isCall: true },
 ];
 
-const STATS = [
-  { value: '10K+', label: 'Active Farmers', subtext: 'Trusting GrowSmart', icon: Users },
-  { value: '50+', label: 'APMC Mandis', subtext: 'Tracked daily', icon: Store },
-  { value: '12+', label: 'Indian Languages', subtext: 'Accessible nationwide', icon: Languages },
-  { value: '100%', label: 'Free Forever', subtext: 'Zero subscription cost', icon: Heart },
-];
-
 const WHY_ITEMS = [
   {
     icon: Languages,
     title: 'Multi-Language Accessibility',
-    desc: 'Available in Hindi, Marathi, Telugu, Tamil, Bengali, and English so every farmer can use it in their mother tongue.',
+    desc: 'Choose your mother tongue from the Indian and regional languages available in the language selector.',
     color: 'from-emerald-500 to-green-600',
   },
   {
@@ -122,13 +117,13 @@ const WHY_ITEMS = [
   },
   {
     icon: Bot,
-    title: 'Scientific Agri-AI Models',
-    desc: 'Machine learning models trained on Indian agricultural data for precise crop, disease, and weather intelligence.',
+    title: 'Rule-Based Agri Advisory',
+    desc: 'Crop and weather advisories built from agricultural thresholds and local field conditions.',
     color: 'from-violet-500 to-purple-600',
   },
   {
     icon: HandCoins,
-    title: '100% Free & Transparent',
+    title: 'Free & Transparent',
     desc: 'No hidden charges or subscription fees. Every single advisory tool is completely free for all Indian farmers.',
     color: 'from-amber-500 to-orange-600',
   },
@@ -137,6 +132,26 @@ const WHY_ITEMS = [
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [platformStats, setPlatformStats] = useState<{ farmers: number | null; mandis: number | null }>({ farmers: null, mandis: null });
+
+  useEffect(() => {
+    let active = true;
+    api.getPlatformStats()
+      .then((data) => {
+        if (active) setPlatformStats({ farmers: data.farmers ?? 0, mandis: data.mandis ?? 0 });
+      })
+      .catch(() => {
+        if (active) setPlatformStats({ farmers: 0, mandis: 0 });
+      });
+    return () => { active = false; };
+  }, []);
+
+  const statsCards = [
+    { value: platformStats.farmers === null ? '—' : platformStats.farmers.toLocaleString('en-IN'), label: 'Registered Farmers', subtext: 'On GrowSmart', icon: Users },
+    { value: platformStats.mandis === null ? '—' : platformStats.mandis.toLocaleString('en-IN'), label: 'APMC Mandis', subtext: 'In price database', icon: Store },
+    { value: String(LANGUAGES.length), label: 'Indian Languages', subtext: 'Selectable in the app', icon: Languages },
+    { value: 'Free', label: 'To Use', subtext: 'No subscription cost', icon: Heart },
+  ];
 
   useEffect(() => {
     if (location.state?.scrollTo) {
@@ -217,7 +232,7 @@ const HomePage: React.FC = () => {
           <div className="max-w-3xl mx-auto text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 rounded-full px-4 py-1.5 text-xs font-bold text-emerald-300 mb-6 shadow-sm">
               <ShieldCheck size={13} className="text-emerald-400" />
-              <span>National Smart Agri-Tech Platform • 100% Free for Farmers</span>
+              <span>National Smart Agri-Tech Platform • Free for Farmers</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight mb-5">
@@ -229,7 +244,7 @@ const HomePage: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-emerald-100/85 max-w-2xl mx-auto leading-relaxed mb-8">
-              Live mandi rates across 50+ APMCs, hyper-local rainfall alerts, instant AI crop doctor, and government subsidies — built to empower every Indian farmer.
+              Live APMC mandi rates, hyper-local rainfall alerts, crop doctor, and government schemes — built to empower every Indian farmer.
             </p>
 
             {/* Quick Action CTA buttons */}
@@ -314,7 +329,7 @@ const HomePage: React.FC = () => {
 
           {/* Trust & Impact Stats */}
           <div className="mt-14 pt-8 border-t border-emerald-500/20 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {STATS.map((s) => (
+            {statsCards.map((s) => (
               <div key={s.label} className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center backdrop-blur-sm">
                 <s.icon size={20} className="text-emerald-400 mb-1.5 mx-auto" />
                 <div className="text-2xl sm:text-3xl font-black text-white">{s.value}</div>
@@ -410,7 +425,7 @@ const HomePage: React.FC = () => {
             Start Farming Smarter Today
           </h2>
           <p className="text-sm sm:text-base text-emerald-100/80 max-w-xl mx-auto mb-8">
-            Access live mandi prices, weather forecasts, and disease detection right now — 100% free with no registration required.
+            Access live mandi prices, weather forecasts, and disease detection right now — free with no registration required.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
