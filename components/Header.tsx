@@ -75,7 +75,7 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, cartCount, onOpenAuth }
       }
       return false;
     };
-    const maxAttempts = 25;
+    const maxAttempts = 50;
     let attempts = 0;
     const interval = setInterval(() => {
       attempts++;

@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Globe } from 'lucide-react';
-import { setLanguage } from '../i18n';
-import { LANGUAGES, applyGoogleLanguage, getStoredLanguage, storeLanguage } from '../i18n/languages';
+import {
+  LANGUAGES,
+  applyGoogleLanguage,
+  getStoredLanguage,
+  hasTranslateCookie,
+  setTranslateCookie,
+  shouldReloadForTranslation,
+  storeLanguage,
+} from '../i18n/languages';
 
 interface LanguageSwitcherProps {
   variant?: 'header' | 'menu';
@@ -11,17 +18,22 @@ export default function LanguageSwitcher({ variant = 'header' }: LanguageSwitche
   const [current, setCurrent] = useState(getStoredLanguage);
 
   useEffect(() => {
-    document.documentElement.lang = current;
+    const hadCookie = hasTranslateCookie();
+    setTranslateCookie(current);
     applyGoogleLanguage(current);
-  }, []);
+
+    if (current !== 'en' && !hadCookie && shouldReloadForTranslation()) {
+      window.location.reload();
+    }
+  }, [current]);
 
   const isHeader = variant === 'header';
 
   const handleChange = (code: string) => {
     storeLanguage(code);
-    setLanguage(code);
+    setTranslateCookie(code);
     setCurrent(code);
-    applyGoogleLanguage(code);
+    window.location.reload();
   };
 
   return (

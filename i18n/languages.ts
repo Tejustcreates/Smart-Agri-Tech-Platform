@@ -29,15 +29,32 @@ export const LANGUAGES: Language[] = [
   { code: 'si', label: 'Sinhala', native: 'සිංහල' },
 ];
 
-export const TRANSLATE_LANGUAGES = LANGUAGES.map((language) => language.code).join(',');
+export const TRANSLATE_LANGUAGES = [
+  'en', 'hi', 'bn', 'mr', 'te', 'ta', 'gu', 'kn', 'ml', 'pa', 'or', 'as',
+  'ur', 'ks', 'sa', 'sd', 'mni', 'ne', 'si',
+].join(',');
 
 const STORAGE_KEY = 'growsmart_language';
+const COOKIE_NAME = 'googtrans';
+const RELOAD_FLAG = 'growsmart_translate_reloaded';
 
 export const getStoredLanguage = (): string => localStorage.getItem(STORAGE_KEY) || 'en';
 
 export const storeLanguage = (code: string) => {
   localStorage.setItem(STORAGE_KEY, code);
-  document.documentElement.lang = code;
+};
+
+export const hasTranslateCookie = (): boolean =>
+  document.cookie.split(';').some((item) => item.trim().startsWith(`${COOKIE_NAME}=`));
+
+export const setTranslateCookie = (code: string) => {
+  document.cookie = `${COOKIE_NAME}=/en/${code}; path=/; SameSite=Lax`;
+};
+
+export const shouldReloadForTranslation = (): boolean => {
+  if (sessionStorage.getItem(RELOAD_FLAG)) return false;
+  sessionStorage.setItem(RELOAD_FLAG, '1');
+  return true;
 };
 
 const getGoogleSelect = (): HTMLSelectElement | null =>

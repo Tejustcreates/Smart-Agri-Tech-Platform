@@ -447,13 +447,14 @@
 }
 
 .google-translate-engine {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 240px;
+  height: 48px;
+  opacity: 0;
   pointer-events: none;
+  z-index: -1;
 }
 
 .google-translate-engine .goog-te-gadget {
