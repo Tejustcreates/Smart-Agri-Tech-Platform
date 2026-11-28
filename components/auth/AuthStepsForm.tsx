@@ -78,6 +78,26 @@ const AuthStepsForm: React.FC<AuthStepsFormProps> = ({ flow, onLoginSuccess, onS
           }}
           requiredMark={false}
         >
+          {flow.devOtp && (
+            <Alert
+              type="info"
+              showIcon
+              className="mb-4"
+              message={
+                <span>
+                  Dev OTP: <strong className="tracking-widest">{flow.devOtp}</strong>{' '}
+                  <button
+                    type="button"
+                    onClick={() => otpForm.setFieldValue('otp', flow.devOtp)}
+                    className="text-brand-600 font-semibold hover:underline"
+                  >
+                    Use this OTP
+                  </button>
+                </span>
+              }
+              description="No SMS provider is configured, so the OTP is shown here for local testing."
+            />
+          )}
           <Form.Item
             name="otp"
             label="Enter OTP"

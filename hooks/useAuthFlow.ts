@@ -21,6 +21,7 @@ export function useAuthFlow(initialMode: AuthMode = 'login') {
   const [step, setStep] = useState<AuthStep>('mobile');
   const [mobileNumber, setMobileNumber] = useState('');
   const [otp, setOtp] = useState('');
+  const [devOtp, setDevOtp] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -35,6 +36,7 @@ export function useAuthFlow(initialMode: AuthMode = 'login') {
     setStep('mobile');
     setMobileNumber('');
     setOtp('');
+    setDevOtp('');
     setError('');
   }, []);
 
@@ -42,8 +44,9 @@ export function useAuthFlow(initialMode: AuthMode = 'login') {
     setError('');
     setLoading(true);
     try {
-      await requestOtp(mobile, mode === 'login' ? 'LOGIN' : 'SIGNUP');
+      const result = await requestOtp(mobile, mode === 'login' ? 'LOGIN' : 'SIGNUP');
       setMobileNumber(mobile);
+      setDevOtp(result?.devOtp || '');
       setStep('otp');
     } catch (err: any) {
       setError(err.message || 'Failed to send OTP');
@@ -57,7 +60,8 @@ export function useAuthFlow(initialMode: AuthMode = 'login') {
     setError('');
     setLoading(true);
     try {
-      await requestOtp(mobileNumber, mode === 'login' ? 'LOGIN' : 'SIGNUP');
+      const result = await requestOtp(mobileNumber, mode === 'login' ? 'LOGIN' : 'SIGNUP');
+      setDevOtp(result?.devOtp || '');
     } catch (err: any) {
       setError(err.message || 'Failed to resend OTP');
       throw err;
@@ -114,7 +118,7 @@ export function useAuthFlow(initialMode: AuthMode = 'login') {
   }, [mobileNumber, otp, updateUser]);
 
   return {
-    mode, step, mobileNumber, loading, error,
+    mode, step, mobileNumber, devOtp, loading, error,
     setMode, reset, sendOtp, resendOtp, verifyOtp, changeNumber, createAccount,
   };
 }

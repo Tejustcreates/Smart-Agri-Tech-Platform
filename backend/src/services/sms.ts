@@ -15,7 +15,7 @@ function toE164(mobileNumber: string): string {
   return `+91${normaliseMobile(mobileNumber)}`;
 }
 
-function resolveProvider(): SmsProvider {
+export function getSmsProvider(): SmsProvider {
   const configured = env.SMS_PROVIDER.trim().toLowerCase();
   if (configured === 'fast2sms' || configured === 'twilio' || configured === 'msg91' || configured === 'console') {
     return configured;
@@ -110,7 +110,7 @@ async function sendViaMsg91(mobileNumber: string, otp: string): Promise<SmsSendR
 }
 
 export async function sendOtpSms(mobileNumber: string, otp: string): Promise<SmsSendResult> {
-  const provider = resolveProvider();
+  const provider = getSmsProvider();
 
   if (provider === 'console') {
     if (env.NODE_ENV === 'production') {

@@ -140,7 +140,7 @@ class ApiClient {
 
   // Auth
   async requestOtp(mobileNumber: string, purpose: string = 'LOGIN') {
-    return this.request('/auth/request-otp', {
+    return this.request<{ message: string; expiresIn?: number; devOtp?: string }>('/auth/request-otp', {
       method: 'POST',
       body: JSON.stringify({ mobileNumber, purpose }),
     });

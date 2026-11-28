@@ -6,6 +6,7 @@ import prisma from '../config/database';
 import { env } from '../config/env';
 import { validate } from '../middleware/validate';
 import { generateOtp, verifyOtp } from '../services/otp';
+import { getSmsProvider } from '../services/sms';
 import { AuthRequest, generateAccessToken, generateRefreshToken, hashToken, verifyTokenHash, authenticate } from '../middleware/auth';
 
 const router = Router();
@@ -59,9 +60,10 @@ router.post('/request-otp', validate(requestOtpSchema), async (req, res: Respons
   if (purpose === 'LOGIN') {
     const user = await prisma.user.findUnique({ where: { mobileNumber } });
     if (!user) {
-      // Don't reveal whether user exists — return success anyway
-      // but don't actually send OTP
-      res.json({ message: 'If this number is registered, you will receive an OTP' });
+      res.status(404).json({
+        error: 'This mobile number is not registered. Please create an account first.',
+        code: 'USER_NOT_FOUND',
+      });
       return;
     }
   }
@@ -80,8 +82,10 @@ router.post('/request-otp', validate(requestOtpSchema), async (req, res: Respons
   }
 
   let otpHash: string;
+  let devOtp: string | undefined;
   try {
-    ({ otpHash } = await generateOtp(mobileNumber));
+    ({ otpHash, otp: devOtp } = await generateOtp(mobileNumber));
+    if (env.NODE_ENV === 'production' || getSmsProvider() !== 'console') devOtp = undefined;
   } catch (err: any) {
     console.error('[OTP] SMS delivery failed:', err?.message || err);
     res.status(502).json({
@@ -107,7 +111,11 @@ router.post('/request-otp', validate(requestOtpSchema), async (req, res: Respons
     },
   });
 
-  res.json({ message: 'OTP sent successfully', expiresIn: env.OTP_EXPIRY_MINUTES * 60 });
+  res.json({
+    message: 'OTP sent successfully',
+    expiresIn: env.OTP_EXPIRY_MINUTES * 60,
+    ...(devOtp ? { devOtp } : {}),
+  });
 });
 
 // ─── Verify OTP ─────────────────────────────────────────────
