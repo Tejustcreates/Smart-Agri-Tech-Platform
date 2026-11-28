@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Rate } from 'antd';
 import type { LucideIcon } from 'lucide-react';
 import {
   ShieldCheck, ChartLine, CloudSun, PhoneCall, ArrowRight, Store, Bug, Sprout, Landmark, Tractor,
   Users, Languages, Heart, CircleCheck, MapPin, FlaskConical, Scale, Handshake, Award, Smartphone,
-  Bot, HandCoins, MessageSquare, Rocket, Phone,
+  Bot, HandCoins, Rocket, Phone,
 } from 'lucide-react';
 import { ROUTES } from '../../constants';
 
@@ -132,33 +131,6 @@ const WHY_ITEMS = [
     title: '100% Free & Transparent',
     desc: 'No hidden charges or subscription fees. Every single advisory tool is completely free for all Indian farmers.',
     color: 'from-amber-500 to-orange-600',
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    name: 'Rajesh Patil',
-    role: 'Soybean & Onion Farmer',
-    location: 'Nashik, Maharashtra',
-    text: 'GrowSmart showed me the live price difference between Nashik and Lasalgaon mandis. I sold at ₹250/quintal higher and made an extra ₹15,000 on my harvest!',
-    tag: 'Mandi Intelligence',
-    avatar: 'RP',
-  },
-  {
-    name: 'Rameshwar Singh',
-    role: 'Wheat & Mustard Farmer',
-    location: 'Indore, Madhya Pradesh',
-    text: 'The weather alert warned me 24 hours before unseasonal rain. I delayed pesticide spraying and saved both my crop and ₹4,000 in chemical costs.',
-    tag: 'Weather Alert',
-    avatar: 'RS',
-  },
-  {
-    name: 'Venkat Rao',
-    role: 'Paddy Farmer',
-    location: 'Godavari, Andhra Pradesh',
-    text: 'I uploaded a photo of my yellowing rice leaves. The Crop Doctor identified Bacterial Blight immediately and suggested an organic neem remedy that worked.',
-    tag: 'Crop Doctor',
-    avatar: 'VR',
   },
 ];
 
@@ -419,53 +391,6 @@ const HomePage: React.FC = () => {
                 </div>
                 <h3 className="font-bold text-slate-900 text-base mb-2">{item.title}</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════ REAL FARMER STORIES ═══════ */}
-      <section className="py-16 md:py-20 bg-white border-b border-slate-200/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 rounded-full px-4 py-1 text-xs font-bold mb-3">
-              <MessageSquare size={13} className="text-amber-600" />
-              <span>Farmer Experiences</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-              Voices From The Field
-            </h2>
-            <p className="text-sm text-slate-600 mt-2">
-              Hear how farmers across India use GrowSmart to increase yields and make higher profits.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="farmer-card p-6 flex flex-col justify-between bg-[#fbfcf9]">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-emerald-50 text-emerald-800 border border-emerald-200">
-                      {t.tag}
-                    </span>
-                    <Rate disabled defaultValue={5} className="!text-xs !text-amber-400" />
-
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic mb-6">
-                    "{t.text}"
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 pt-4 border-t border-slate-200/70">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-600 to-green-700 text-white font-black text-sm flex items-center justify-center shadow-sm">
-                    {t.avatar}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-sm">{t.name}</h4>
-                    <p className="text-[11px] text-slate-500">{t.role} • {t.location}</p>
-                  </div>
-                </div>
               </div>
             ))}
           </div>
