@@ -65,7 +65,7 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, cartCount, onOpenAuth }
   useEffect(() => {
     const initTranslateWidget = () => {
       const el = document.getElementById('google_translate_element');
-      if (window.google?.translate && el && el.childElementCount === 0) {
+      if (window.google?.translate?.TranslateElement && el && el.childElementCount === 0) {
         new window.google.translate.TranslateElement(
           { pageLanguage: 'en', includedLanguages: TRANSLATE_LANGUAGES, layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE },
           'google_translate_element'
