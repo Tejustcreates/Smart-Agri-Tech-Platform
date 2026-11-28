@@ -1,7 +1,7 @@
 import React, { Component, ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sprout } from 'lucide-react';
 import { useOnboardingSubmit } from '../../hooks/useOnboardingSubmit';
+import Logo from '../Logo';
 import OnboardingForm from '../auth/OnboardingForm';
 
 // Error boundary so white screen is replaced by a readable error instead
@@ -33,12 +33,7 @@ function OnboardingContent() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-brand-900 via-green-900 to-emerald-900 flex flex-col">
       <div className="flex items-center justify-between px-4 sm:px-6 py-4">
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-green-500 flex items-center justify-center shadow-lg">
-            <Sprout size={20} className="text-white" />
-          </div>
-          <span className="text-lg font-bold text-white">GROW<span className="text-emerald-400">SMART</span></span>
-        </div>
+        <Logo className="h-10 w-auto" />
       </div>
 
       <div className="flex-1 flex items-center justify-center px-4 py-8">

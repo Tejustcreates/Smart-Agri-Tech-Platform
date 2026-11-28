@@ -6,6 +6,7 @@ import {
   Grid2x2, Landmark as BuildingColumns, Info, Phone, PhoneCall, ExternalLink, MessageCircle, Video, Send,
 } from 'lucide-react';
 import { ROUTES } from '../constants';
+import Logo from './Logo';
 
 const FOOTER_LINKS = [
   { name: 'Live Mandi Prices', route: ROUTES.MANDI, icon: Store },
@@ -53,13 +54,8 @@ const Footer: React.FC = () => {
         {/* Top: Brand Banner + Kisan Helpline Card */}
         <div className="pb-12 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-green-500 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-emerald-500/20">
-                <Sprout size={17} />
-              </div>
-              <span className="text-2xl font-black text-white tracking-tight">
-                GROW<span className="text-emerald-400">SMART</span>
-              </span>
+            <div className="mb-4">
+              <Logo className="h-12 w-auto" />
             </div>
             <p className="text-emerald-100/75 text-sm max-w-lg leading-relaxed mb-4">
               Empowering Indian farmers with scientific AI advisory, hyper-local weather intelligence, live APMC mandi prices, and government welfare schemes.

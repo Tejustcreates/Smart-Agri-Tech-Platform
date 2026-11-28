@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from 'antd';
-import { Sprout, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useAuthFlow, type AuthMode } from '../hooks/useAuthFlow';
 import { useOnboardingSubmit } from '../hooks/useOnboardingSubmit';
 import AuthModeTabs from './auth/AuthModeTabs';
 import AuthStepsForm from './auth/AuthStepsForm';
 import OnboardingForm from './auth/OnboardingForm';
+import Logo from './Logo';
 
 interface AuthModalProps {
   open: boolean;
@@ -45,12 +46,7 @@ export default function AuthModal({ open, onClose, initialMode = 'login' }: Auth
       styles={{ content: { padding: 0, borderRadius: 24, overflow: 'hidden' }, body: { padding: 0 } }}
     >
       <div className="flex items-center justify-between px-5 py-3 bg-gradient-to-br from-brand-900 via-green-900 to-emerald-900">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-green-500 flex items-center justify-center">
-            <Sprout size={16} className="text-white" />
-          </div>
-          <span className="text-white font-bold">GROW<span className="text-emerald-400">SMART</span></span>
-        </div>
+        <Logo className="h-8 w-auto" />
         <button onClick={onClose} aria-label="Close" className="text-white/80 hover:text-white p-1.5">
           <X size={16} />
         </button>

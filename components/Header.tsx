@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { User } from '../types';
 import { NAV_ITEMS, ROUTES } from '../constants';
+import Logo from './Logo';
 
 declare global {
   interface Window {
@@ -125,17 +126,10 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout, cartCount, onOpenAuth }
               if (isOnHomePage) window.scrollTo({ top: 0, behavior: 'smooth' });
               else navigate('/');
             }}
-            className="flex items-center gap-2.5 flex-shrink-0 group text-left"
+            className="flex items-center flex-shrink-0 group"
+            aria-label="GrowSmart home"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-green-500 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-500/25 group-hover:scale-105 transition-transform">
-              <Sprout size={20} className="text-white" />
-            </div>
-            <div className="leading-tight">
-              <div className="text-lg font-black text-white tracking-tight flex items-center gap-1">
-                GROW<span className="text-emerald-400">SMART</span>
-              </div>
-              <span className="text-[10px] text-emerald-200/70 font-semibold tracking-wider uppercase block sm:hidden md:block">Agri-Platform</span>
-            </div>
+            <Logo className="h-11 w-auto transition-transform group-hover:scale-105" />
           </button>
 
           {/* Center Interactive Quick Search (desktop) */}
